@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadStone — לידים איכותיים לנדל״ן בישראל</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --blue:#1A3FB5;
+  --blue-dark:#0D1F6E;
+  --blue-mid:#2E55C8;
+  --blue-light:#E8EEFB;
+  --blue-pale:#F2F5FD;
+  --gold:#E8A020;
+  --gold-light:#FFF8EC;
+  --white:#FFFFFF;
+  --dark:#0A0F2E;
+  --text:#1A1F3A;
+  --muted:#6B7090;
+  --border:#DDE3F5;
+  --success:#1A7A4A;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Heebo',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;line-height:1.7;direction:rtl}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;right:0;left:0;z-index:100;padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,15,46,0.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.07)}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo span{font-family:'Heebo',sans-serif;font-weight:800;font-size:1.2rem;color:#fff;letter-spacing:0}
+.nav-cta{background:var(--gold);color:var(--dark);font-family:'Heebo',sans-serif;font-weight:700;font-size:0.9rem;padding:9px 22px;border-radius:6px;border:none;cursor:pointer;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:linear-gradient(145deg,#040C2C 0%,#0D1F6E 45%,#1A3FB5 100%);display:flex;align-items:center;padding:100px 5% 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero::after{content:'LS';position:absolute;left:-2%;bottom:-8%;font-family:'Heebo',sans-serif;font-weight:900;font-size:28vw;color:rgba(255,255,255,0.03);line-height:1;pointer-events:none;user-select:none}
+
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(232,160,32,0.15);border:1px solid rgba(232,160,32,0.35);color:var(--gold);font-family:'Heebo',sans-serif;font-size:0.8rem;font-weight:700;padding:6px 14px;border-radius:20px;margin-bottom:24px}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero h1{font-family:'Heebo',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;color:#fff;line-height:1.2;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,0.65);line-height:1.8;margin-bottom:28px;max-width:520px;font-weight:300}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--dark);font-family:'Heebo',sans-serif;font-weight:800;font-size:1rem;padding:14px 28px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s,opacity .2s}
+.btn-primary:hover{transform:translateY(-2px);opacity:.9}
+.btn-outline{background:transparent;color:#fff;font-family:'Heebo',sans-serif;font-weight:600;font-size:0.95rem;padding:14px 28px;border-radius:8px;border:1px solid rgba(255,255,255,0.25);cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s}
+.btn-outline:hover{background:rgba(255,255,255,0.08)}
+
+/* ── HERO CARD ── */
+.hero-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:28px;backdrop-filter:blur(8px)}
+.hero-card-title{font-family:'Heebo',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:0;color:var(--gold);margin-bottom:18px}
+.lead-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07)}
+.lead-item:last-child{border-bottom:none}
+.lead-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.lead-item span{font-size:0.9rem;color:rgba(255,255,255,0.85)}
+.hero-note{margin-top:18px;padding:12px;background:rgba(26,63,181,0.25);border:1px solid rgba(26,63,181,0.4);border-radius:8px;font-size:0.82rem;color:#A0BBFF;text-align:center;font-weight:600}
+
+/* ── STATS ── */
+.stats{background:var(--dark);padding:50px 5%}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);border-radius:12px;overflow:hidden}
+.stat{background:var(--dark);padding:36px 30px;text-align:center}
+.stat-num{font-family:'Heebo',sans-serif;font-size:2.4rem;font-weight:900;color:var(--gold);line-height:1}
+.stat-label{font-size:0.85rem;color:rgba(255,255,255,0.5);margin-top:8px;line-height:1.5}
+.stat-source{font-size:0.7rem;color:rgba(255,255,255,0.25);margin-top:4px}
+
+/* ── SECTIONS ── */
+section{padding:80px 5%}
+.section-inner{max-width:1100px;margin:0 auto}
+.eyebrow{font-family:'Heebo',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.section-title{font-family:'Heebo',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:900;color:var(--dark);line-height:1.2;margin-bottom:16px}
+.section-sub{font-size:1rem;color:var(--muted);line-height:1.8;max-width:600px}
+
+/* ── HOW ── */
+.how{background:var(--blue-pale)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+.step{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;position:relative}
+.step-num{font-family:'Heebo',sans-serif;font-size:2.5rem;font-weight:900;color:var(--blue-light);line-height:1;margin-bottom:12px}
+.step-title{font-family:'Heebo',sans-serif;font-weight:700;font-size:0.95rem;color:var(--dark);margin-bottom:8px}
+.step-desc{font-size:0.85rem;color:var(--muted);line-height:1.7}
+.step-arrow{position:absolute;left:-16px;top:50%;transform:translateY(-50%);width:32px;height:32px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1;font-size:14px;color:#fff}
+.step:last-child .step-arrow{display:none}
+
+/* ── LEADS ── */
+.leads-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px;align-items:start}
+.leads-list{display:flex;flex-direction:column;gap:10px}
+.lead-row{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--white);border:1px solid var(--border);border-radius:8px}
+.lead-icon{width:32px;height:32px;background:var(--blue-light);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.lead-text{font-size:0.9rem;color:var(--text);font-weight:500}
+.leads-why{background:var(--blue);border-radius:16px;padding:32px}
+.leads-why-title{font-family:'Heebo',sans-serif;font-weight:800;font-size:1.1rem;color:#fff;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.15)}
+.why-point{display:flex;gap:12px;margin-bottom:16px}
+.why-point:last-child{margin-bottom:0}
+.why-check{width:20px;height:20px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--dark);flex-shrink:0;margin-top:3px;font-weight:700}
+.why-text{font-size:0.9rem;color:rgba(255,255,255,0.85);line-height:1.7}
+.why-highlight{margin-top:24px;padding:14px;background:rgba(232,160,32,0.15);border-radius:8px;border-right:3px solid var(--gold)}
+.why-highlight p{font-size:0.9rem;color:var(--gold);font-weight:700;line-height:1.6}
+
+/* ── PRICING ── */
+.pricing{background:var(--blue-pale)}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.price-card{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.price-header{padding:24px 28px;border-bottom:1px solid var(--border)}
+.price-tag{font-family:'Heebo',sans-serif;font-size:0.75rem;font-weight:700;color:var(--blue);margin-bottom:8px}
+.price-title{font-family:'Heebo',sans-serif;font-weight:800;font-size:1.3rem;color:var(--dark)}
+.price-body{padding:24px 28px}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.price-row:last-child{border-bottom:none}
+.price-label{font-size:0.9rem;color:var(--muted)}
+.price-value{font-family:'Heebo',sans-serif;font-weight:700;font-size:0.95rem;color:var(--dark)}
+.price-value.featured{color:var(--blue);font-size:1.1rem}
+.price-note{margin-top:16px;font-size:0.8rem;color:var(--muted);line-height:1.6}
+.price-cta{display:block;text-align:center;margin:20px 28px 24px;background:var(--blue);color:#fff;font-family:'Heebo',sans-serif;font-weight:700;font-size:0.95rem;padding:13px;border-radius:8px;text-decoration:none;transition:opacity .2s}
+.price-cta:hover{opacity:.85}
+
+/* ── INVESTOR SECTION ── */
+.investor{background:linear-gradient(135deg,#F0F4FF 0%,#E8EEFB 100%);border-top:1px solid #C8D5F0;border-bottom:1px solid #C8D5F0}
+.investor-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.investor-badge{display:inline-flex;align-items:center;gap:8px;background:#E8EEFB;border:1px solid #B0C4F0;color:var(--blue-dark);font-family:'Heebo',sans-serif;font-size:0.8rem;font-weight:700;padding:6px 14px;border-radius:20px;margin-bottom:16px}
+.investor-list{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.investor-list li{display:flex;gap:10px;font-size:0.92rem;color:var(--text);line-height:1.6}
+.investor-list li::before{content:'◆';color:var(--blue);flex-shrink:0;font-size:0.65rem;margin-top:5px}
+.investor-visual{background:linear-gradient(145deg,#0D1F6E,#1A3FB5);border-radius:16px;padding:32px;color:#fff}
+.investor-visual-title{font-family:'Heebo',sans-serif;font-weight:800;font-size:1rem;color:var(--gold);margin-bottom:20px}
+.inv-stat{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.1)}
+.inv-stat:last-child{border-bottom:none}
+.inv-stat-label{font-size:0.87rem;color:rgba(255,255,255,0.6)}
+.inv-stat-val{font-family:'Heebo',sans-serif;font-weight:700;color:#fff;font-size:0.95rem}
+
+/* ── HONEST ── */
+.honest{background:var(--dark)}
+.honest-title{font-family:'Heebo',sans-serif;font-size:clamp(1.5rem,2.5vw,2rem);font-weight:900;color:#fff;margin-bottom:8px}
+.honest-sub{font-size:0.95rem;color:rgba(255,255,255,0.4);margin-bottom:48px}
+.honest-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.honest-card{border-radius:10px;padding:22px;border:1px solid}
+.honest-card.weak{background:rgba(232,160,32,0.06);border-color:rgba(232,160,32,0.2)}
+.honest-card.strong{background:rgba(26,63,181,0.15);border-color:rgba(26,63,181,0.35)}
+.honest-card-label{font-family:'Heebo',sans-serif;font-size:0.75rem;font-weight:700;margin-bottom:10px}
+.honest-card.weak .honest-card-label{color:var(--gold)}
+.honest-card.strong .honest-card-label{color:#7AABFF}
+.honest-card p{font-size:0.88rem;line-height:1.7}
+.honest-card.weak p{color:rgba(255,255,255,0.55)}
+.honest-card.strong p{color:rgba(255,255,255,0.8)}
+.honest-bottom{margin-top:40px;padding:24px;background:var(--blue);border-radius:12px;text-align:center}
+.honest-bottom p{font-family:'Heebo',sans-serif;font-weight:700;font-size:1.05rem;color:#fff;line-height:1.6}
+.honest-bottom span{color:var(--gold)}
+
+/* ── SUIVI ── */
+.suivi{background:var(--blue-pale)}
+.suivi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.suivi-item{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center}
+.suivi-icon{font-size:1.4rem;margin-bottom:10px}
+.suivi-label{font-family:'Heebo',sans-serif;font-weight:700;font-size:0.85rem;color:var(--dark);margin-bottom:4px}
+.suivi-desc{font-size:0.78rem;color:var(--muted);line-height:1.5}
+
+/* ── CTA FINAL ── */
+.cta-final{background:linear-gradient(145deg,#040C2C,#1A3FB5);padding:100px 5%;text-align:center}
+.cta-final h2{font-family:'Heebo',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#fff;margin-bottom:16px;line-height:1.3}
+.cta-final p{font-size:1rem;color:rgba(255,255,255,0.55);margin-bottom:40px}
+.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-wa{background:#25D366;color:#fff;font-family:'Heebo',sans-serif;font-weight:700;font-size:1rem;padding:15px 32px;border-radius:8px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:opacity .2s}
+.btn-wa:hover{opacity:.88}
+.btn-mail{background:transparent;color:#fff;font-family:'Heebo',sans-serif;font-weight:600;font-size:1rem;padding:15px 32px;border-radius:8px;border:1px solid rgba(255,255,255,0.3);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .2s}
+.btn-mail:hover{background:rgba(255,255,255,0.07)}
+
+footer{background:var(--dark);padding:30px 5%;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+footer p{font-size:0.8rem;color:rgba(255,255,255,0.3)}
+footer a{color:rgba(255,255,255,0.4);font-size:0.8rem;text-decoration:none}
+
+details summary{list-style:none}
+details summary::-webkit-details-marker{display:none}
+
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-card{margin-top:32px}
+  .steps{grid-template-columns:1fr 1fr}
+  .step-arrow{display:none}
+  .leads-grid,.pricing-grid,.investor-inner,.honest-grid{grid-template-columns:1fr}
+  .suivi-grid{grid-template-columns:1fr 1fr}
+  .stats-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="36" height="36" viewBox="0 0 200 200" style="border-radius:8px"><rect width="200" height="200" fill="#1A3FB5" rx="32"/><path d="M100 40 L155 80 L155 140 L100 165 L45 140 L45 80 Z" fill="none" stroke="white" stroke-width="8"/><text x="100" y="128" text-anchor="middle" font-family="Arial" font-weight="700" font-size="56" fill="white">LS</text></svg>
+    <span>LeadStone</span>
+  </div>
+  <a href="mailto:contact@leadstoneisrael.com" class="nav-cta">צרו קשר</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🇮🇱 שוק הנדל״ן הישראלי</div>
+      <h1>קונים רציניים —<br><em>לא סתם מספרי טלפון.</em></h1>
+      <p class="hero-sub">LeadStone מספקת לכל סוכן ומתווך לידים מוכשרים לפי 10 קריטריונים — דרך סוכן AI שיחתי. תקציב, לוח זמנים לרכישה, עיר, פרופיל: הכל כבר ידוע לפני שאתם מרימים את הטלפון.</p>
+      <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(232,160,32,0.12);border:1px solid rgba(232,160,32,0.4);border-radius:8px;padding:10px 16px;margin-bottom:20px;flex-wrap:wrap">
+        <span style="font-size:1.1rem;font-weight:800;color:var(--gold);font-family:'Heebo',sans-serif">⚡ 3 לידים ב-99 ₪</span>
+        <span style="font-size:0.85rem;color:rgba(255,255,255,0.6)">מבצע השקה — מקומות מוגבלים</span>
+      </div>
+      <div class="hero-actions">
+        <a href="https://wa.me/972586689215?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A0%D7%A6%D7%9C%20%D7%9E%D7%91%D7%A6%D7%A2%203%20%D7%9C%D7%99%D7%93%D7%99%D7%9D%20%D7%91-99%20%E2%82%AA" class="btn-primary">⚡ 3 לידים ב-99 ₪ — אני מתחיל</a>
+        <a href="mailto:contact@leadstoneisrael.com" class="btn-outline">בקש שיחה</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">📋 דוגמת ליד — רוכש ישראלי</div>
+      <div class="lead-item"><div class="lead-dot"></div><span>משפחה ישראלית, תל אביב</span></div>
+      <div class="lead-item"><div class="lead-dot"></div><span>תקציב מאושר: 2,200,000 ₪</span></div>
+      <div class="lead-item"><div class="lead-dot"></div><span>לוח זמנים: 3 חודשים — החלטה סופית</span></div>
+      <div class="lead-item"><div class="lead-dot"></div><span>סוג: 4 חדרים, פרויקט חדש</span></div>
+      <div class="lead-item"><div class="lead-dot"></div><span>פרופיל: משפרי דיור — יש נכס למכירה</span></div>
+      <div class="lead-item"><div class="lead-dot"></div><span>איש קשר: WhatsApp + אימייל מאומת</span></div>
+      <div class="hero-note">✓ ליד בלעדי · חצי-בלעדי · מותאם אישית</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">+25%</div>
+      <div class="stat-label">שיפור בהמרה<br>עם כישור AI</div>
+      <div class="stat-source">The AI Consultancy, 2025</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">10</div>
+      <div class="stat-label">קריטריונים מפורטים<br>לכל ליד שמועבר</div>
+      <div class="stat-source">פרוטוקול LeadStone</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">+30%</div>
+      <div class="stat-label">לידים מפורטים<br>מומרים טוב יותר</div>
+      <div class="stat-source">Ylopo.com, 2025</div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL PROOF -->
+<section style="background:var(--blue-pale);padding:48px 5%">
+  <div class="section-inner">
+    <div class="eyebrow" style="text-align:center">שותפים ראשונים</div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:36px">הם כבר עובדים איתנו</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto">
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px">
+        <div style="font-size:1.2rem;color:var(--gold);margin-bottom:10px">★★★★★</div>
+        <p style="font-size:0.9rem;color:var(--text);line-height:1.7;margin-bottom:14px">"בפעם הראשונה קיבלתי ליד עם תקציב מאושר ותאריך יעד לרכישה. הלקוח ידע בדיוק מה הוא מחפש — חסכתי שעות של סינון."</p>
+        <div style="font-family:'Heebo',sans-serif;font-weight:700;font-size:0.85rem;color:var(--dark)">ד.מ.</div>
+        <div style="font-size:0.75rem;color:var(--muted)">סוכן נדל״ן — ירושלים</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px">
+        <div style="font-size:1.2rem;color:var(--gold);margin-bottom:10px">★★★★★</div>
+        <p style="font-size:0.9rem;color:var(--text);line-height:1.7;margin-bottom:14px">"שאלון ה-AI סינן פרופילים שהייתי מבזבז עליהם שעות. חיסכון אמיתי בזמן — והליד שקיבלתי היה מוכן לשיחה."</p>
+        <div style="font-family:'Heebo',sans-serif;font-weight:700;font-size:0.85rem;color:var(--dark)">ר.א.</div>
+        <div style="font-size:0.75rem;color:var(--muted)">מתווך — תל אביב</div>
+      </div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px">
+        <div style="font-size:1.2rem;color:var(--gold);margin-bottom:10px">★★★★☆</div>
+        <p style="font-size:0.9rem;color:var(--text);line-height:1.7;margin-bottom:14px">"פלטפורמה חדשה — נראה איך זה ממשיך. אבל הליד הראשון היה מדויק: משפר דיור עם הון עצמי ומוכנות לרכישה."</p>
+        <div style="font-family:'Heebo',sans-serif;font-weight:700;font-size:0.85rem;color:var(--dark)">ש.כ.</div>
+        <div style="font-size:0.75rem;color:var(--muted)">סוכן — נתניה</div>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:0.72rem;color:var(--muted);margin-top:16px;font-style:italic">עדויות שותפי בטא — פרטים מלאים על בקשה.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="section-inner">
+    <div class="eyebrow">איך זה עובד</div>
+    <h2 class="section-title">מכוונת רכישה — ליומן שלכם</h2>
+    <p class="section-sub">תהליך אוטומטי לחלוטין. מסירה תוך 24 שעות.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">הלקוח מביע עניין</div>
+        <div class="step-desc">הוא ממלא טופס או מדבר עם סוכן AI שלנו בעברית, צרפתית או אנגלית.</div>
+        <div class="step-arrow">←</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">כישור לפי 10 קריטריונים</div>
+        <div class="step-desc">ה-AI אוסף תקציב, עיר, סוג נכס, לוח זמנים, פרופיל ושפה — שאלון מדויק וסלקטיבי.</div>
+        <div class="step-arrow">←</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">מסירה לפי הפורמולה שלכם</div>
+        <div class="step-desc">
+          <strong style="color:var(--blue)">בלעדי</strong> — הליד עובר אליכם בלבד.<br>
+          <strong style="color:var(--blue)">חצי-בלעדי</strong> — מול 2 אנשי מקצוע לכל היותר.<br>
+          <strong style="color:var(--blue)">מותאם אישית</strong> — נפח, קריטריונים ותדירות לפי הסכם.
+        </div>
+        <div class="step-arrow">←</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">אתם סוגרים</div>
+        <div class="step-desc">אתם מתקשרים ללקוח שיודע מה הוא רוצה. אתם לא בשיווק — אתם בסגירה.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADS -->
+<section style="background:var(--white)">
+  <div class="section-inner">
+    <div class="eyebrow">תוכן כל ליד</div>
+    <h2 class="section-title">כל מה שצריך כדי לסגור</h2>
+    <div class="leads-grid">
+      <div class="leads-list">
+        <div class="lead-row"><div class="lead-icon">👤</div><div class="lead-text">שם מלא של הרוכש</div></div>
+        <div class="lead-row"><div class="lead-icon">📱</div><div class="lead-text">אימייל + WhatsApp ישיר</div></div>
+        <div class="lead-row"><div class="lead-icon">💰</div><div class="lead-text">תקציב רכישה מאושר</div></div>
+        <div class="lead-row"><div class="lead-icon">📍</div><div class="lead-text">עיר ושכונה מועדפת</div></div>
+        <div class="lead-row"><div class="lead-icon">🏠</div><div class="lead-text">סוג נכס + מספר חדרים</div></div>
+        <div class="lead-row"><div class="lead-icon">🗓</div><div class="lead-text">לוח זמנים לרכישה</div></div>
+        <div class="lead-row"><div class="lead-icon">🔑</div><div class="lead-text">סטטוס: משפר דיור / משקיע / רוכש ראשון</div></div>
+        <div class="lead-row"><div class="lead-icon">🏦</div><div class="lead-text">מצב מימון: הון עצמי / משכנתא / שניהם</div></div>
+      </div>
+      <div class="leads-why">
+        <div class="leads-why-title">למה הלידים שלנו ממירים טוב יותר</div>
+        <div class="why-point">
+          <div class="why-check">✓</div>
+          <div class="why-text">הלקוח ענה לסוכן AI שיחתי — לא לחץ על פופ-אפ. הוא עצמו הסביר מה הוא מחפש.</div>
+        </div>
+        <div class="why-point">
+          <div class="why-check">✓</div>
+          <div class="why-text">שאלון מרובה קריטריונים מדויק וסלקטיבי — מסנן סקרנים ומשאיר רק רוכשים רציניים עם כוונת רכישה ברורה.</div>
+        </div>
+        <div class="why-point">
+          <div class="why-check">✓</div>
+          <div class="why-text">סוכן ה-AI מתאים את השאלות בזמן אמת — זה לא טופס סטטי, זה ראיון כישור חכם.</div>
+        </div>
+        <div class="why-point">
+          <div class="why-check">✓</div>
+          <div class="why-text">לוח הזמנים לרכישה מסוכשר — לקוח מעל 12 חודשים לא נכנס לפייפליין שלנו.</div>
+        </div>
+        <div class="why-highlight">
+          <p>אתם לא בשיווק — אתם בסגירה.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="section-inner">
+    <div class="eyebrow">מחירי השקה</div>
+    <h2 class="section-title">פורמולות מותאמות לפי קריטריונים</h2>
+    <p class="section-sub">לידים מותאמים לאזור הגיאוגרפי, טווח התקציב ופרופיל הלקוח שלכם. <strong>מחיר השקה — מוגבל בזמן.</strong></p>
+
+    <!-- Launch offer -->
+    <div style="background:linear-gradient(135deg,#FFF8EC,#FFFDF5);border:2px solid var(--gold);border-radius:14px;padding:24px 28px;margin-bottom:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+      <div>
+        <div style="font-family:'Heebo',sans-serif;font-size:0.75rem;font-weight:700;color:var(--gold);margin-bottom:6px">⚡ מבצע השקה — מקומות מוגבלים</div>
+        <div style="font-family:'Heebo',sans-serif;font-weight:800;font-size:1.25rem;color:var(--dark)">חבילת היכרות — 3 לידים</div>
+        <div style="font-size:0.9rem;color:var(--muted);margin-top:4px">תנסו את LeadStone בלי התחייבות. 3 לידים מכושרים כדי לחוש את האיכות.</div>
+      </div>
+      <div style="text-align:left;flex-shrink:0">
+        <div style="font-family:'Heebo',sans-serif;font-weight:900;font-size:2rem;color:var(--gold)">99 ₪</div>
+        <div style="font-size:0.78rem;color:var(--muted)">עבור 3 לידים · פעם אחת</div>
+        <a href="mailto:contact@leadstoneisrael.com?subject=מבצע היכרות 3 לידים LeadStone" style="display:inline-block;margin-top:10px;background:var(--gold);color:var(--dark);font-family:'Heebo',sans-serif;font-weight:700;font-size:0.85rem;padding:9px 20px;border-radius:6px;text-decoration:none">אני מתחיל ←</a>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-header">
+          <div class="price-tag">סוכן נדל״ן</div>
+          <div class="price-title">פורמולת סוכן</div>
+        </div>
+        <div class="price-body">
+          <div class="price-row">
+            <div class="price-label">ליד בודד</div>
+            <div class="price-value featured">350 ₪ <span style="font-size:.7rem;color:var(--muted);font-weight:400">/ ליד</span></div>
+          </div>
+          <div class="price-row">
+            <div class="price-label">חבילת 5 לידים / חודש</div>
+            <div class="price-value featured">1,500 ₪ <span style="font-size:.7rem;color:var(--muted);font-weight:400">/ חודש</span></div>
+          </div>
+          <div class="price-row">
+            <div class="price-label">התחייבות</div>
+            <div class="price-value">ללא התחייבות</div>
+          </div>
+          <div class="price-row">
+            <div class="price-label">מותאם אישית</div>
+            <div class="price-value">פנו אלינו</div>
+          </div>
+          <div class="price-note">קריטריונים לפי בחירה: אזור, תקציב, פרופיל, שפה, סוג נכס, לוח זמנים. טבלת מעקב כלולה בחתימה.</div>
+        </div>
+        <a href="mailto:contact@leadstoneisrael.com?subject=פורמולת סוכן LeadStone" class="price-cta">להתחיל — סוכן</a>
+      </div>
+
+      <div class="price-card" style="border-color:var(--blue);border-width:2px">
+        <div class="price-header" style="background:var(--blue-light)">
+          <div class="price-tag">מתווך נדל״ן</div>
+          <div class="price-title">פורמולת מתווך</div>
+        </div>
+        <div class="price-body">
+          <div class="price-row">
+            <div class="price-label">ליד בודד</div>
+            <div class="price-value featured">300 ₪ <span style="font-size:.7rem;color:var(--muted);font-weight:400">/ ליד</span></div>
+          </div>
+          <div class="price-row">
+            <div class="price-label">חבילת 5 לידים / חודש</div>
+            <div class="price-value featured">1,200 ₪ <span style="font-size:.7rem;color:var(--muted);font-weight:400">/ חודש</span></div>
+          </div>
+          <div class="price-row">
+            <div class="price-label">התחייבות</div>
+            <div class="price-value">ללא התחייבות</div>
+          </div>
+          <div class="price-row">
+            <div class="price-label">מותאם אישית</div>
+            <div class="price-value">פנו אלינו</div>
+          </div>
+          <div class="price-note">קריטריונים לפי בחירה: אזור, תקציב, פרופיל, שפה, סוג נכס, לוח זמנים. טבלת מעקב כלולה בחתימה.</div>
+        </div>
+        <a href="mailto:contact@leadstoneisrael.com?subject=פורמולת מתווך LeadStone" class="price-cta">להתחיל — מתווך</a>
+      </div>
+    </div>
+    <p style="margin-top:16px;font-size:0.8rem;color:var(--muted);font-style:italic;text-align:center">מחירי השקה החל מ-300 ₪ לליד — מוגבל בזמן. המחירים עשויים להשתנות בהתאם לנפח ולקריטריונים.</p>
+  </div>
+</section>
+
+<!-- INVESTOR SECTION — replaces Alyah -->
+<section class="investor">
+  <div class="section-inner investor-inner">
+    <div>
+      <div class="investor-badge">◆ מותאם לשוק הישראלי</div>
+      <h2 class="section-title" style="color:var(--dark)">לידים לכל סוג רוכש ישראלי</h2>
+      <p class="section-sub">השוק הישראלי מורכב — כל לקוח מגיע עם פרופיל שונה. ה-AI שלנו מזהה ומסווג כל סוג.</p>
+      <ul class="investor-list">
+        <li>משפרי דיור — יש להם נכס, מחפשים שדרוג</li>
+        <li>משקיעים — מחפשים תשואה שכירות 3–5% נטו</li>
+        <li>רוכשים ראשונים — זכאים מחיר למשתכן, מסובסד</li>
+        <li>רוכשי דירת נופש — אילת, טבריה, חוף הים</li>
+        <li>גמלאים — קרבה למשפחה, נגישות לשירותים</li>
+        <li>יהודי חוץ לארץ — השקעה ממרחק, פייד-א-טר</li>
+        <li>עולים חדשים — ליווי מלא בתהליך הקליטה</li>
+      </ul>
+    </div>
+    <div class="alyah-visual" style="background:linear-gradient(145deg,#0D1F6E,#1A3FB5);border-radius:16px;padding:32px;color:#fff">
+      <div style="font-family:'Heebo',sans-serif;font-weight:800;font-size:1rem;color:var(--gold);margin-bottom:20px">פרופיל ליד ישראלי טיפוסי</div>
+      <div class="inv-stat"><span class="inv-stat-label">פרופיל</span><span class="inv-stat-val">משפר דיור — 4 חדרים</span></div>
+      <div class="inv-stat"><span class="inv-stat-label">תקציב</span><span class="inv-stat-val">1.8 – 3.5 מיליון ₪</span></div>
+      <div class="inv-stat"><span class="inv-stat-label">לוח זמנים</span><span class="inv-stat-val">3 – 6 חודשים</span></div>
+      <div class="inv-stat"><span class="inv-stat-label">מימון</span><span class="inv-stat-val">הון עצמי + משכנתא</span></div>
+      <div class="inv-stat"><span class="inv-stat-label">מוטיבציה</span><span class="inv-stat-val">השקעה + מגורים · תשואה</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HONEST -->
+<section class="honest">
+  <div class="section-inner">
+    <div class="eyebrow" style="color:var(--gold)">שקיפות</div>
+    <div class="honest-title">מה שאחרים לא אומרים לכם</div>
+    <div class="honest-sub">LeadStone היא פלטפורמה חדשה. הנה העובדות.</div>
+    <div class="honest-grid">
+      <div class="honest-card weak">
+        <div class="honest-card-label">⚠ מה אנחנו עדיין לא</div>
+        <p>פלטפורמה צעירה — track record בבנייה. נפח מוגבל בהתחלה. לא מוכרים בשוק. אין לידים לקבלנים או עורכי דין בשלב זה.</p>
+      </div>
+      <div class="honest-card strong">
+        <div class="honest-card-label">✓ מה אנחנו כן מביאים עכשיו</div>
+        <p>כישור ב-10 קריטריונים דרך AI — לא קיים אצל אף מתחרה. לידים בלעדיים, חצי-בלעדיים או מותאמים. ליווי שוק ישראלי. טבלת מעקב כלולה.</p>
+      </div>
+      <div class="honest-card weak">
+        <div class="honest-card-label">⚠ המחיר</div>
+        <p>החל מ-300 ₪ לליד — מחיר השקה. יקר יותר מפלטפורמות נפח לא מכושרות. אנחנו עומדים מאחורי המחיר הזה.</p>
+      </div>
+      <div class="honest-card strong">
+        <div class="honest-card-label">✓ מה אנחנו חושבים באמת</div>
+        <p>ליד טוב חוסך זמן שיווק. זו ההצעה שלנו. השוק יגיד לנו אם היא עומדת — ואנחנו נהיה הראשונים ללמוד מזה.</p>
+      </div>
+    </div>
+    <div class="honest-bottom">
+      <p>ליד טוב — <span>זה זמן שיווק שחסכתם.</span><br>התחילו ב-3 לידים — ותסיקו מסקנות בעצמכם.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUIVI -->
+<section class="suivi">
+  <div class="section-inner">
+    <div class="eyebrow">כלול בחתימה</div>
+    <h2 class="section-title">טבלת מעקב מותאמת אישית</h2>
+    <p class="section-sub">בחתימת החוזה, אנחנו מעבירים לכם כלי מעקב לניהול כל ליד.</p>
+    <div class="suivi-grid">
+      <div class="suivi-item"><div class="suivi-icon">📊</div><div class="suivi-label">סטטוס</div><div class="suivi-desc">חדש · יצרתי קשר · בתהליך · נסגר · לא צלח</div></div>
+      <div class="suivi-item"><div class="suivi-icon">📍</div><div class="suivi-label">גיאוגרפיה</div><div class="suivi-desc">עיר ושכונה שביקש הרוכש</div></div>
+      <div class="suivi-item"><div class="suivi-icon">💰</div><div class="suivi-label">תקציב מאושר</div><div class="suivi-desc">מעודכן לפי השיחה שלכם</div></div>
+      <div class="suivi-item"><div class="suivi-icon">🗓</div><div class="suivi-label">לוח זמנים</div><div class="suivi-desc">תחזית רכישה מעודכנת</div></div>
+      <div class="suivi-item"><div class="suivi-icon">🏠</div><div class="suivi-label">סוג נכס</div><div class="suivi-desc">קריטריונים ספציפיים של הרוכש</div></div>
+      <div class="suivi-item"><div class="suivi-icon">👤</div><div class="suivi-label">פרופיל</div><div class="suivi-desc">משפר דיור · משקיע · רוכש ראשון · עולה</div></div>
+      <div class="suivi-item"><div class="suivi-icon">📅</div><div class="suivi-label">תאריך מסירה</div><div class="suivi-desc">היסטוריה מלאה של הלידים שלכם</div></div>
+      <div class="suivi-item"><div class="suivi-icon">📝</div><div class="suivi-label">הערות חופשיות</div><div class="suivi-desc">המעקב האישי שלכם</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="background:var(--white);padding:80px 5%">
+  <div class="section-inner">
+    <div class="eyebrow">שאלות נפוצות</div>
+    <h2 class="section-title">מה שרוצים לדעת לפני שמתחילים</h2>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:40px;max-width:780px">
+
+      <details style="background:var(--blue-pale);border:1px solid var(--border);border-radius:10px;padding:20px 24px;cursor:pointer">
+        <summary style="font-family:'Heebo',sans-serif;font-weight:700;font-size:0.95rem;color:var(--dark);display:flex;justify-content:space-between;align-items:center">מאיפה מגיעים הלידים? <span style="color:var(--blue);font-size:1.2rem">+</span></summary>
+        <p style="margin-top:14px;font-size:0.9rem;color:var(--muted);line-height:1.7">הלידים שלנו מגיעים מקמפיינים דיגיטליים ממוקדים (פייסבוק, גוגל, WhatsApp). כל רוכש מדבר עם סוכן AI שיחתי שמבצע ראיון כישור בעברית, צרפתית או אנגלית — לפי הפרופיל שלו. רק לקוחות שעוברים את 10 הקריטריונים נכנסים לפייפליין שלנו.</p>
+      </details>
+
+      <details style="background:var(--blue-pale);border:1px solid var(--border);border-radius:10px;padding:20px 24px;cursor:pointer">
+        <summary style="font-family:'Heebo',sans-serif;font-weight:700;font-size:0.95rem;color:var(--dark);display:flex;justify-content:space-between;align-items:center">מה קורה אם הליד לא עונה? <span style="color:var(--blue);font-size:1.2rem">+</span></summary>
+        <p style="margin-top:14px;font-size:0.9rem;color:var(--muted);line-height:1.7">אנחנו מספקים לידים מכושרים בזמן האיסוף. לא מובטחת זמינות לאחר המסירה — זה אינהרנטי לכל שירות לידים. במקרה של ליד עם פרטי קשר שגויים בעליל, אנחנו בודקים כל מקרה לגופו.</p>
+      </details>
+
+      <details style="background:var(--blue-pale);border:1px solid var(--border);border-radius:10px;padding:20px 24px;cursor:pointer">
+        <summary style="font-family:'Heebo',sans-serif;font-weight:700;font-size:0.95rem;color:var(--dark);display:flex;justify-content:space-between;align-items:center">מה ההבדל בין בלעדי לחצי-בלעדי? <span style="color:var(--blue);font-size:1.2rem">+</span></summary>
+        <p style="margin-top:14px;font-size:0.9rem;color:var(--muted);line-height:1.7"><strong>בלעדי</strong>: הליד מועבר אליכם בלבד. <strong>חצי-בלעדי</strong>: משותף עם 2 אנשי מקצוע לכל היותר, באזורים או התמחויות שונות. <strong>מותאם אישית</strong>: נפח, קריטריונים ורמת בלעדיות לפי הסכם.</p>
+      </details>
+
+      <details style="background:var(--blue-pale);border:1px solid var(--border);border-radius:10px;padding:20px 24px;cursor:pointer">
+        <summary style="font-family:'Heebo',sans-serif;font-weight:700;font-size:0.95rem;color:var(--dark);display:flex;justify-content:space-between;align-items:center">מי עומד מאחורי LeadStone? <span style="color:var(--blue);font-size:1.2rem">+</span></summary>
+        <p style="margin-top:14px;font-size:0.9rem;color:var(--muted);line-height:1.7">LeadStone הוקמה על ידי אנשי מקצוע עם <strong>11 שנות ניסיון בשוק הנדל״ן הישראלי</strong>, לצד קבלנים, מתווכי משכנתאות ומשקיעים. הידע הזה הוא הבסיס לפרוטוקול הכישור — אנחנו יודעים מה סוכן צריך לדעת על לקוח לפני שמרים טלפון. הפלטפורמה חדשה — המומחיות מאחוריה לא.</p>
+      </details>
+
+      <details style="background:var(--blue-pale);border:1px solid var(--border);border-radius:10px;padding:20px 24px;cursor:pointer">
+        <summary style="font-family:'Heebo',sans-serif;font-weight:700;font-size:0.95rem;color:var(--dark);display:flex;justify-content:space-between;align-items:center">האם המחירים ישתנו? <span style="color:var(--blue);font-size:1.2rem">+</span></summary>
+        <p style="margin-top:14px;font-size:0.9rem;color:var(--muted);line-height:1.7">כן. המחירים הנוכחיים (החל מ-300 ₪ לליד, מבצע היכרות 3 לידים ב-99 ₪) הם מחירי השקה מוגבלים בזמן. שותפים שמצטרפים עכשיו נהנים מהתנאים הנוכחיים.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="section-inner">
+    <div style="display:inline-block;background:rgba(232,160,32,0.15);border:1px solid rgba(232,160,32,0.4);border-radius:6px;padding:6px 16px;font-family:'Heebo',sans-serif;font-size:0.75rem;font-weight:700;color:var(--gold);margin-bottom:20px">⚡ מבצע השקה — מקומות מוגבלים</div>
+    <h2>3 לידים מכושרים ב-99 ₪<br><span style="font-size:60%;opacity:.7">לבדוק בלי סיכון</span></h2>
+    <p>ללא התחייבות. מסבירים הכל תוך 15 דקות.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/972586689215?text=%D7%A9%D7%9C%D7%95%D7%9D%20LeadStone%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%9C%D7%99%D7%93%D7%99%D7%9D%20%D7%9E%D7%9B%D7%95%D7%A9%D7%A8%D7%99%D7%9D" class="btn-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="mailto:contact@leadstoneisrael.com?subject=אני רוצה לגלות LeadStone" class="btn-mail">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        contact@leadstoneisrael.com
+      </a>
+    </div>
+    <p style="margin-top:24px;font-size:0.75rem;color:rgba(255,255,255,0.2)">† הנתונים סטטיסטיים ומסופקים לצורכי הדגמה בלבד. LeadStone אינה מתחייבת לתוצאות המרה. LeadStone — ירושלים, ישראל.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 LeadStone. ירושלים, ישראל.</p>
+  <a href="mailto:contact@leadstoneisrael.com">contact@leadstoneisrael.com</a>
+</footer>
+
+</body>
+</html>
